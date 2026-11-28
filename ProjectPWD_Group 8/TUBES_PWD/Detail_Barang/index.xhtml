@@ -1,0 +1,384 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Barang - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css?v=4" />
+    <style type="text/css">
+        .halaman-detail .kartu-penjual {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            border: 1px solid #deeffb;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .halaman-detail .penjual-avatar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #cfe6f5;
+            color: #328bc4;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .halaman-detail .penjual-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .halaman-detail .penjual-nama {
+            margin: 0;
+            font-size: 17px;
+            font-weight: bold;
+            color: #1d2b38;
+        }
+
+        .halaman-detail .penjual-detail {
+            margin: 2px 0 0 0;
+            font-size: 14px;
+            color: #526779;
+        }
+
+        .halaman-detail .detail-permintaan {
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            border: 1px solid #deeffb;
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .halaman-detail .detail-permintaan h3 {
+            margin: 0 0 14px 0;
+            font-size: 18px;
+            color: #1d2b38;
+        }
+
+        .halaman-detail .detail-permintaan label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #526779;
+        }
+
+        .halaman-detail .detail-permintaan textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 100px;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #1d2b38;
+            background: #ffffff;
+            border: 1px solid #cfe6f5;
+            border-radius: 12px;
+            resize: vertical;
+        }
+
+        .halaman-detail .detail-permintaan textarea:focus {
+            outline: none;
+            border-color: #65B9ED;
+        }
+
+        .halaman-detail .detail-permintaan .tombol-kirim-permintaan {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            background: #65B9ED;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .halaman-detail .detail-permintaan .tombol-kirim-permintaan:hover {
+            background: #328bc4;
+        }
+
+        .halaman-detail .detail-permintaan .tombol-kirim-permintaan:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .halaman-detail .detail-permintaan .status-permintaan {
+            margin: 12px 0 0 0;
+            font-size: 14px;
+            color: #28834a;
+        }
+
+        .halaman-detail .detail-permintaan .status-permintaan.galat {
+            color: #d9534f;
+        }
+
+        .halaman-detail .detail-permintaan .status-permintaan a {
+            color: #328bc4;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="halaman-detail">
+
+    <div class="navbar">
+        <h2>Campus<span>Market.</span></h2>
+
+        <div class="menu">
+            <a href="../Home/index.xhtml">Beranda</a>
+            <a href="../Produk/index.xhtml">Produk</a>
+            <a href="../Jual/index.xhtml">Jual Barang</a>
+            <a href="../Barang_Saya/index.xhtml">Barang Saya</a>
+            <a href="../Permintaan/index.xhtml">Permintaan</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="detail-container" id="detail-barang">
+        <p>Memuat detail barang...</p>
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript">
+/*<![CDATA[*/
+const detailBarang = document.getElementById("detail-barang");
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const SVG_AWAL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" '
+    + 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+
+const IKON_CHAT = SVG_AWAL
+    + '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9 9 0 0 1-3.6-.8L3 20.5l1.6-4.6A8.2 8.2 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>'
+    + '<circle cx="8.5" cy="11.5" r="0.6"/><circle cx="12" cy="11.5" r="0.6"/><circle cx="15.5" cy="11.5" r="0.6"/></svg>';
+
+const IKON_KERANJANG = SVG_AWAL
+    + '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>'
+    + '<path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg>';
+
+const IKON_KEMBALI = SVG_AWAL
+    + '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>';
+
+if (!id || isNaN(Number(id)) || Number(id) <= 0) {
+    detailBarang.textContent = "Barang tidak ditemukan.";
+} else {
+    fetch("../detail.php?id=" + encodeURIComponent(id))
+        .then(response => {
+            if (response.status === 401) {
+                window.location.href = "../Login/index.xhtml";
+                return null;
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            if (!data) {
+                return;
+            }
+
+            if (data.status !== "success") {
+                detailBarang.textContent = data.pesan;
+                return;
+            }
+
+            const barang = data.barang;
+
+            const foto = barang.foto
+                ? `<img src="../uploads/${encodeURIComponent(barang.foto)}" alt="Foto Barang" class="detail-gambar" />`
+                : "";
+
+            const bisaBeli = Number(barang.id_user) !== Number(data.id_user)
+                && barang.status === "Tersedia"
+                && Number(barang.stok) > 0;
+
+            const tombolChat = bisaBeli
+                ? `<a href="../Ruang_Chat/index.php?id=${encodeURIComponent(barang.id_user)}&amp;produk=${encodeURIComponent(barang.id_produk)}" class="tombol-ikon" title="Chat Penjual" aria-label="Chat Penjual">${IKON_CHAT}</a>`
+                : "";
+
+            const tombolKeranjang = bisaBeli
+                ? `<a href="#" class="tombol-ikon tombol-keranjang" data-id="${aman(barang.id_produk)}" title="Tambah ke Keranjang" aria-label="Tambah ke Keranjang">${IKON_KERANJANG}</a>`
+                : "";
+
+            const deskripsi = aman(String(barang.deskripsi ?? "").trim());
+
+            const fotoPenjual = barang.foto_penjual
+                ? `<img src="../uploads/${encodeURIComponent(barang.foto_penjual)}" alt="Foto ${aman(barang.nama)}" />`
+                : aman(String(barang.nama || "?").charAt(0).toUpperCase());
+
+            const fakultas = String(barang.fakultas || "").trim();
+
+            const infoPenjual = (fakultas ? aman(fakultas) + " · " : "")
+                + (Number(barang.jumlah_barang) || 0) + " barang";
+
+            const kartuPenjual = `
+                <div class="kartu-penjual">
+                    <div class="penjual-avatar">${fotoPenjual}</div>
+                    <div class="penjual-info">
+                        <p class="penjual-nama">${aman(barang.nama)}</p>
+                        <p class="penjual-detail">${infoPenjual}</p>
+                    </div>
+                </div>
+            `;
+
+            const kartuPermintaan = bisaBeli
+                ? `<div class="detail-permintaan">
+                        <h3>Ajukan permintaan</h3>
+                        <label for="pesan-penjual">Pesan untuk penjual</label>
+                        <textarea id="pesan-penjual" maxlength="1000" placeholder="Halo, apakah barang ini masih ada?"></textarea>
+                        <button type="button" class="tombol-kirim-permintaan" data-penjual="${aman(barang.id_user)}">Kirim permintaan</button>
+                        <p class="status-permintaan" id="status-permintaan"></p>
+                    </div>`
+                : "";
+
+            detailBarang.innerHTML = `
+                ${foto}
+
+                <div class="detail-info">
+
+                    <p class="detail-kategori">${aman(barang.kategori)}</p>
+
+                    <h1>${aman(barang.nama_barang)}</h1>
+
+                    <h2 class="detail-harga">${blokHarga(barang, true)}</h2>
+
+                    <p style="margin:0 0 20px 0; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">${infoStok(barang.stok)}<span class="detail-status">${aman(barang.status)}</span></p>
+
+                    ${kartuPenjual}
+
+                    <div class="detail-bagian">
+                        <h3 style="text-align:left;">Deskripsi Barang</h3>
+                        <p class="detail-deskripsi" style="display:block; margin:0; padding:15px; min-height:85px; text-align:left; text-indent:0; white-space:pre-line;">${deskripsi}</p>
+                    </div>
+
+                    ${kartuPermintaan}
+
+                    <div class="detail-tombol">
+                        ${tombolChat}
+                        ${tombolKeranjang}
+                        <a href="../Produk/index.xhtml" class="tombol-ikon" title="Kembali" aria-label="Kembali">${IKON_KEMBALI}</a>
+                    </div>
+
+                </div>
+            `;
+        })
+        .catch(error => {
+            detailBarang.textContent = "Gagal memuat detail barang.";
+            console.log(error);
+        });
+}
+
+detailBarang.addEventListener("click", function(event) {
+    const tombol = event.target.closest(".tombol-keranjang");
+
+    if (!tombol) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const dataForm = new FormData();
+    dataForm.append("id_produk", tombol.dataset.id);
+
+    ambilJSON("../tambah_keranjang.php", {
+        method: "POST",
+        body: dataForm
+    })
+    .then(hasil => {
+        if (!hasil) return;
+
+        alert(hasil.pesan);
+    })
+    .catch(error => {
+        alert("Gagal menambahkan ke keranjang.");
+        console.log(error);
+    });
+});
+
+detailBarang.addEventListener("click", function(event) {
+    const tombol = event.target.closest(".tombol-kirim-permintaan");
+
+    if (!tombol) {
+        return;
+    }
+
+    const kolom = document.getElementById("pesan-penjual");
+    const status = document.getElementById("status-permintaan");
+    const isi = kolom.value.trim();
+
+    status.className = "status-permintaan galat";
+
+    if (isi === "") {
+        status.textContent = "Tulis pesan untuk penjual dulu ya.";
+        return;
+    }
+
+    const dataForm = new FormData();
+    dataForm.append("id_produk", id);
+    dataForm.append("isi_pesan", isi);
+
+    tombol.disabled = true;
+    status.textContent = "Mengirim...";
+
+    ambilJSON("../kirim_permintaan.php", {
+        method: "POST",
+        body: dataForm
+    })
+    .then(hasil => {
+        if (!hasil) return;
+
+        status.textContent = hasil.pesan;
+
+        if (hasil.status === "success") {
+            status.className = "status-permintaan";
+            kolom.value = "";
+
+            const tautanPermintaan = document.createElement("a");
+            tautanPermintaan.href = "../Permintaan/index.xhtml?tab=saya";
+            tautanPermintaan.textContent = "Lihat permintaan";
+
+            const tautanChat = document.createElement("a");
+            tautanChat.href = "../Ruang_Chat/index.php?id="
+                + encodeURIComponent(tombol.dataset.penjual)
+                + "&produk="
+                + encodeURIComponent(id);
+            tautanChat.textContent = "Buka chat";
+
+            status.appendChild(document.createTextNode(" "));
+            status.appendChild(tautanPermintaan);
+            status.appendChild(document.createTextNode(" · "));
+            status.appendChild(tautanChat);
+        }
+    })
+    .catch(error => {
+        status.textContent = "Gagal mengirim permintaan.";
+        console.log(error);
+    })
+    .then(() => {
+        tombol.disabled = false;
+    });
+});
+/*]]>*/
+    </script>
+
+</body>
+</html>

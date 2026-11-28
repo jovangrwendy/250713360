@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Barang Saya - CampusMart</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css?v=4" />
+    <style type="text/css">
+        .halaman-barang-saya {
+            padding: 0;
+        }
+
+        .halaman-barang-saya .barang-saya-container {
+            margin: 35px auto 60px;
+        }
+
+        .halaman-barang-saya .barang-saya-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .halaman-barang-saya .barang-saya-header h1 {
+            margin: 0;
+        }
+
+        .halaman-barang-saya .barang-saya-kembali {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            color: #263c50;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .halaman-barang-saya .barang-saya-kembali:hover {
+            color: #328bc4;
+            background: #eaf6ff;
+        }
+
+        @media screen and (max-width: 600px) {
+            .halaman-barang-saya .barang-saya-container {
+                margin: 20px 12px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body class="halaman-barang-saya">
+
+    <div class="navbar">
+        <h2>Campus<span>Mart.</span></h2>
+
+        <div class="menu">
+            <a href="../Home/index.xhtml">Beranda</a>
+            <a href="../Produk/index.xhtml">Produk</a>
+            <a href="../Jual/index.xhtml">Jual Barang</a>
+            <a href="index.xhtml">Barang Saya</a>
+            <a href="../Permintaan/index.xhtml">Permintaan</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="barang-saya-container">
+
+        <div class="barang-saya-header">
+            <a href="../Home/index.xhtml" class="barang-saya-kembali" title="Kembali ke beranda" aria-label="Kembali ke beranda">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+            </a>
+            <h1>Barang Saya</h1>
+        </div>
+
+        <p class="barang-saya-deskripsi">
+            Kelola barang yang sudah kamu jual di CampusMart.
+        </p>
+
+        <div id="daftar-barang-saya">
+            <p>Memuat barang...</p>
+        </div>
+
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="../js/barang_saya.js?v=4"></script>
+</body>
+</html>
