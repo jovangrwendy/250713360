@@ -1,0 +1,294 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Permintaan - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+    <style type="text/css">
+        .halaman-permintaan {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dff2ff, #c5e7fa, #edf8ff);
+            color: #263c50;
+        }
+
+        .halaman-permintaan .permintaan-container {
+            width: 100%;
+            max-width: 850px;
+            box-sizing: border-box;
+            margin: 40px auto 60px;
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid #d7ecf9;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(50, 139, 196, 0.13);
+        }
+
+        .halaman-permintaan .permintaan-container h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #263c50;
+        }
+
+        .halaman-permintaan .permintaan-deskripsi {
+            margin: 0 0 25px;
+            font-size: 14px;
+            color: #71879a;
+        }
+
+        /* TAB */
+        .halaman-permintaan .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .halaman-permintaan .tab-permintaan {
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            color: #526779;
+            background: #f1f9ff;
+            border: 1px solid #d7ecf9;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .halaman-permintaan .tab-permintaan:hover {
+            background: #dff2ff;
+        }
+
+        .halaman-permintaan .tab-permintaan.aktif {
+            color: #ffffff;
+            background: #65B9ED;
+            border-color: #65B9ED;
+        }
+
+        .halaman-permintaan .penanda-masuk {
+            display: none;
+            min-width: 18px;
+            padding: 1px 6px;
+            margin-left: 6px;
+            font-size: 12px;
+            color: #ffffff;
+            text-align: center;
+            background: #e8365d;
+            border-radius: 10px;
+        }
+
+        /* KARTU PERMINTAAN */
+        .halaman-permintaan .permintaan-kartu {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            background: #f8fcff;
+            border: 1px solid #e1edf5;
+            border-radius: 16px;
+        }
+
+        .halaman-permintaan .permintaan-isi {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .halaman-permintaan .permintaan-judul {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: #263c50;
+            overflow-wrap: anywhere;
+        }
+
+        .halaman-permintaan .permintaan-rincian {
+            margin: 0 0 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #71879a;
+            overflow-wrap: anywhere;
+        }
+
+        .halaman-permintaan .permintaan-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .halaman-permintaan .permintaan-tanggal {
+            font-size: 12px;
+            color: #8293a1;
+        }
+
+        /* BADGE STATUS */
+        .halaman-permintaan .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            background: #dff2ff;
+            color: #328bc4;
+        }
+
+        .halaman-permintaan .status-disetujui,
+        .halaman-permintaan .status-selesai {
+            background: #e2f7e9;
+            color: #28834a;
+        }
+
+        .halaman-permintaan .status-ditolak,
+        .halaman-permintaan .status-dibatalkan {
+            background: #ffe8e8;
+            color: #d9534f;
+        }
+
+        /* TOMBOL AKSI */
+        .halaman-permintaan .permintaan-aksi {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .halaman-permintaan .tombol-aksi {
+            display: inline-block;
+            padding: 9px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .halaman-permintaan .tombol-aksi.utama {
+            color: #ffffff;
+            background: #65B9ED;
+        }
+
+        .halaman-permintaan .tombol-aksi.utama:hover {
+            background: #328bc4;
+        }
+
+        .halaman-permintaan .tombol-aksi.garis {
+            color: #328bc4;
+            background: #ffffff;
+            border-color: #b9e3fb;
+        }
+
+        .halaman-permintaan .tombol-aksi.garis:hover {
+            background: #eaf6ff;
+        }
+
+        .halaman-permintaan .tombol-aksi.bahaya {
+            color: #d9534f;
+            background: #ffe8e8;
+        }
+
+        .halaman-permintaan .tombol-aksi.bahaya:hover {
+            background: #ffd2d2;
+        }
+
+        .halaman-permintaan .tombol-aksi:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        /* KOSONG */
+        .halaman-permintaan .permintaan-kosong {
+            padding: 35px 20px;
+            line-height: 1.7;
+            text-align: center;
+            color: #71879a;
+            background: #f1f9ff;
+            border: 1px dashed #b9dff5;
+            border-radius: 15px;
+        }
+
+        .halaman-permintaan .tombol-kembali {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #328bc4;
+            background: #e8f5fd;
+            border-radius: 10px;
+        }
+
+        .halaman-permintaan .tombol-kembali:hover {
+            background: #d5edfc;
+        }
+
+        @media screen and (max-width: 650px) {
+            .halaman-permintaan .permintaan-container {
+                margin: 20px 12px 40px;
+                padding: 22px 16px;
+            }
+
+            .halaman-permintaan .permintaan-kartu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .halaman-permintaan .permintaan-aksi {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body class="halaman-permintaan">
+
+    <div class="navbar">
+        <h2>Campus<span>Market.</span></h2>
+
+        <div class="menu">
+            <a href="../Home/index.xhtml">Beranda</a>
+            <a href="../Produk/index.xhtml">Produk</a>
+            <a href="../Jual/index.xhtml">Jual Barang</a>
+            <a href="../Barang_Saya/index.xhtml">Barang Saya</a>
+            <a href="index.xhtml">Permintaan</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="permintaan-container">
+
+        <h1>Permintaan</h1>
+        <p class="permintaan-deskripsi">
+            Kelola permintaan barang yang masuk dan yang kamu ajukan.
+        </p>
+
+        <div class="tab-bar">
+            <button type="button" class="tab-permintaan aktif" data-tab="masuk">
+                Masuk<span class="penanda-masuk" id="penanda-masuk"></span>
+            </button>
+            <button type="button" class="tab-permintaan" data-tab="saya">Permintaanku</button>
+            <button type="button" class="tab-permintaan" data-tab="riwayat">Riwayat</button>
+        </div>
+
+        <div id="daftar-permintaan">
+            <p>Memuat permintaan...</p>
+        </div>
+
+        <a href="../Home/index.xhtml" class="tombol-kembali">Kembali ke Beranda</a>
+
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="../js/permintaan.js"></script>
+
+</body>
+</html>

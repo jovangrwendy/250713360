@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Login - CampusMart</title>
+
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body class="halaman-login">
+
+    <div class="register-container">
+        <div class="register-box">
+
+            <h1 class="judul-login">
+                Welcome Back to <span>CampusMart.</span>
+            </h1>
+
+            <p>Login dan temukan barang yang kamu butuhkan.</p>
+
+            <p id="pesan"></p>
+
+            <form method="post" action="login.php">
+
+                <label>Username</label>
+                <input type="text"
+                       name="username"
+                       placeholder="Masukkan username"
+                       required="required" />
+
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Masukkan password"
+                       required="required" />
+
+                <button type="submit" name="login">Login</button>
+
+            </form>
+
+            <p class="login-text">
+                Belum punya akun?
+                <a href="../Register/index.xhtml">Daftar</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script type="text/javascript" src="../js/login.js"></script>
+
+</body>
+</html>
