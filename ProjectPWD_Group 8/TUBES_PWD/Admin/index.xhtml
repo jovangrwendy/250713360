@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Admin - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+    <style type="text/css">
+        body.halaman-admin {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f5faff;
+            color: #263c50;
+            font-family: Arial, sans-serif;
+        }
+
+        .halaman-admin .isi-admin {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            box-sizing: border-box;
+        }
+
+        .halaman-admin .isi-admin h1 {
+            margin: 0 0 24px;
+            font-size: 30px;
+            color: #263c50;
+        }
+
+        .halaman-admin .kartu-admin {
+            margin-bottom: 26px;
+            padding: 26px 28px;
+            background: #ffffff;
+            border: 1px solid #e1edf5;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(50, 139, 196, 0.08);
+        }
+
+        .halaman-admin .kartu-admin h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+            color: #263c50;
+        }
+
+        .halaman-admin .gulir {
+            overflow-x: auto;
+        }
+
+        .halaman-admin table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .halaman-admin th {
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 1px solid #e1edf5;
+        }
+
+        .halaman-admin td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #eef5fa;
+            white-space: nowrap;
+        }
+
+        .halaman-admin .aksi-hapus {
+            color: #d9534f;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .halaman-admin .aksi-hapus:hover {
+            text-decoration: underline;
+        }
+
+        .halaman-admin .teks-redup {
+            color: #8293a1;
+        }
+
+        .halaman-admin .kosong {
+            margin: 0;
+            padding: 14px 0;
+            color: #8293a1;
+            font-size: 14px;
+        }
+
+        .halaman-admin .lencana {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #526779;
+            background: #e8f1f7;
+            border-radius: 20px;
+        }
+
+        .halaman-admin .lencana-tersedia,
+        .halaman-admin .lencana-disetujui,
+        .halaman-admin .lencana-selesai {
+            color: #28834a;
+            background: #e2f7e9;
+        }
+
+        .halaman-admin .lencana-diajukan {
+            color: #8a5a00;
+            background: #f8e7b5;
+        }
+
+        .halaman-admin .lencana-ditolak,
+        .halaman-admin .lencana-dibatalkan,
+        .halaman-admin .lencana-terjual {
+            color: #d9534f;
+            background: #ffe8e8;
+        }
+
+        @media screen and (max-width: 650px) {
+            .halaman-admin .kartu-admin {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body class="halaman-admin">
+
+    <div class="navbar">
+        <h2>Campus<span>Mart.</span></h2>
+
+        <div class="menu">
+            <a href="index.xhtml">Dashboard</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="isi-admin">
+
+        <h1>Dashboard admin</h1>
+
+        <div class="kartu-admin">
+            <h2>Pengguna</h2>
+            <div id="tabel-pengguna"><p class="kosong">Memuat data...</p></div>
+        </div>
+
+        <div class="kartu-admin">
+            <h2>Barang</h2>
+            <div id="tabel-barang"><p class="kosong">Memuat data...</p></div>
+        </div>
+
+        <div class="kartu-admin">
+            <h2>Transaksi</h2>
+            <div id="tabel-transaksi"><p class="kosong">Memuat data...</p></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h3>CampusMarket.</h3>
+        <p>Marketplace barang bekas khusus mahasiswa.</p>
+        <p>&#169; 2026 CampusMarket</p>
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="../js/admin.js"></script>
+
+</body>
+</html>

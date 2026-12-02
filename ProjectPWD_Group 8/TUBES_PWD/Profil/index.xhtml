@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profil Saya - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css?v=4" />
+</head>
+
+<body class="halaman-profil">
+
+    <div class="profil-container">
+
+        <h1>Profil Saya</h1>
+        <p class="profil-deskripsi">
+            Lihat informasi akun CampusMarket milikmu.
+        </p>
+
+        <div id="data-profil">
+            <p>Memuat profil...</p>
+        </div>
+
+        <a href="../Edit_Profil/index.xhtml" class="tombol-edit-profil">
+            Edit Profil
+        </a>
+
+        <a href="../Home/index.xhtml" class="tombol-kembali">
+            Kembali ke Beranda
+        </a>
+
+    </div>
+
+    <script type="text/javascript">
+//<![CDATA[
+function aman(teks) {
+    return String(teks ?? "").replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[karakter]);
+}
+
+const dataProfil = document.getElementById("data-profil");
+
+fetch("profil.php")
+    .then(response => {
+        if (response.status === 401) {
+            window.location.href = "../Login/index.xhtml";
+            return null;
+        }
+
+        return response.text().then(teks => {
+            try {
+                return JSON.parse(teks);
+            } catch (e) {
+                throw new Error("Respons profil.php bukan JSON: " + teks.slice(0, 150));
+            }
+        });
+    })
+    .then(data => {
+        if (!data) return;
+
+        if (data.status !== "success") {
+            dataProfil.textContent = data.pesan || "Gagal mengambil data profil.";
+            return;
+        }
+
+        const profil = data.profil;
+
+        const foto = profil.foto
+            ? `<img src="../uploads/${encodeURIComponent(profil.foto)}" alt="Foto Profil" />`
+            : `<div class="profil-tanpa-foto">Belum ada foto</div>`;
+
+        let tanggal = "-";
+
+        if (profil.tanggal_daftar) {
+            const t = new Date(String(profil.tanggal_daftar).replace(" ", "T"));
+
+            if (!isNaN(t.getTime())) {
+                tanggal = t.toLocaleDateString("id-ID", {
+                    day: "numeric", month: "long", year: "numeric"
+                });
+            }
+        }
+
+        dataProfil.innerHTML = `
+            <div class="profil-foto">
+                ${foto}
+            </div>
+
+            <div class="profil-info">
+                <p><strong>Nama:</strong> ${aman(profil.nama)}</p>
+                <p><strong>Username:</strong> ${aman(profil.username)}</p>
+                <p><strong>Email:</strong> ${aman(profil.email)}</p>
+                <p><strong>Tanggal Daftar:</strong> ${aman(tanggal)}</p>
+            </div>
+        `;
+    })
+    .catch(error => {
+        dataProfil.textContent = "Gagal memuat data profil. " + error.message;
+        console.log(error);
+    });
+//]]>
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jual Barang - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body class="halaman-jual">
+
+    <div class="navbar">
+        <h2>Campus<span>Market.</span></h2>
+
+        <div class="menu">
+            <a href="../Home/index.xhtml">Beranda</a>
+            <a href="../Produk/index.xhtml">Produk</a>
+            <a href="index.xhtml">Jual Barang</a>
+            <a href="../Barang_Saya/index.xhtml">Barang Saya</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="jual-container">
+        <div class="jual-box">
+
+            <h1>Jual Barang</h1>
+            <p>Lengkapi informasi barang yang ingin kamu jual.</p>
+
+            <div id="pesan"></div>
+
+            <form method="post" action="../jual.php" enctype="multipart/form-data">
+
+                <label>Nama Barang</label>
+                <input type="text" name="nama_barang"
+                       placeholder="Contoh: Laptop Bekas" required="required" />
+
+                <label>Kategori</label>
+                <select name="kategori" required="required">
+                    <option value="">Pilih Kategori</option>
+                    <option value="Elektronik">Elektronik</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Buku">Buku</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                </select>
+
+                <label>Harga (Rp)</label>
+                <input type="number" name="harga" min="1"
+                       placeholder="Masukkan harga" required="required" />
+
+                <label>Diskon (%) - opsional</label>
+                <input type="number" name="diskon" min="0" max="90" value="0"
+                       placeholder="0 = tanpa diskon" />
+
+                <label>Stok</label>
+                <input type="number" name="stok" min="1" max="9999" value="1"
+                       placeholder="Jumlah barang" required="required" />
+
+                <label>Deskripsi</label>
+                <textarea name="deskripsi" rows="4"
+                          placeholder="Jelaskan kondisi barang..."
+                          required="required"></textarea>
+
+                <label>Foto Barang</label>
+                <input type="file" name="foto"
+                       accept=".jpg,.jpeg,.png" required="required" />
+
+                <button type="submit" name="jual">Unggah Barang</button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>CampusMarket.</h3>
+        <p>Marketplace barang bekas khusus mahasiswa.</p>
+        <p>&#169; 2026 CampusMarket</p>
+    </div>
+
+    <script type="text/javascript" src="../js/jual.js"></script>
+
+</body>
+</html>

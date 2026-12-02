@@ -1,0 +1,613 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CampusMarket - Beranda</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+    <style type="text/css">
+        .halaman-beranda .kategori-item {
+            flex-direction: column;
+            gap: 10px;
+            padding: 24px 14px;
+            text-align: center;
+        }
+
+        .halaman-beranda .kategori-ikon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            color: #328bc4;
+            background: #DDF2FF;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .halaman-beranda .kategori-item:hover .kategori-ikon {
+            color: #ffffff;
+            background: #65B9ED;
+        }
+
+        .halaman-beranda .kategori-nama {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .halaman-beranda .kategori-ket {
+            font-size: 12px;
+            font-weight: normal;
+            color: #8293a1;
+        }
+
+        .halaman-beranda .riwayat-kotak {
+            margin: 0 6% 35px;
+            padding: 24px 22px 22px;
+            background: #ffffff;
+            border: 1px solid #e1edf5;
+            border-radius: 22px;
+            box-shadow: 0 5px 20px rgba(50, 139, 196, 0.08);
+        }
+
+        .halaman-beranda .riwayat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .halaman-beranda .riwayat-header h2 {
+            margin: 0;
+            font-size: 26px;
+            color: #111c26;
+        }
+
+        .halaman-beranda .riwayat-hapus {
+            flex-shrink: 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #328bc4;
+            text-decoration: none;
+        }
+
+        .halaman-beranda .riwayat-hapus:hover {
+            text-decoration: underline;
+        }
+
+        .halaman-beranda .riwayat-baris {
+            display: flex;
+            gap: 14px;
+            padding-bottom: 8px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .halaman-beranda .riwayat-kartu {
+            flex: 0 0 180px;
+            min-width: 0;
+            color: inherit;
+            text-decoration: none;
+            scroll-snap-align: start;
+        }
+
+        .halaman-beranda .riwayat-gambar {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #DDF2FF;
+            border-radius: 14px;
+        }
+
+        .halaman-beranda .riwayat-gambar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .halaman-beranda .riwayat-kartu:hover .riwayat-gambar img {
+            transform: scale(1.05);
+        }
+
+        .halaman-beranda .riwayat-habis .riwayat-gambar img {
+            opacity: 0.45;
+            filter: grayscale(1);
+        }
+
+        .halaman-beranda .riwayat-habis .riwayat-label {
+            color: #8a99a6;
+        }
+
+        .halaman-beranda .riwayat-label {
+            margin: 10px 0 2px;
+            overflow: hidden;
+            font-size: 17px;
+            font-weight: bold;
+            color: #111c26;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .halaman-beranda .riwayat-kategori {
+            margin: 0;
+            overflow: hidden;
+            font-size: 15px;
+            color: #7b8791;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .halaman-beranda .terbaru {
+            padding: 0 6% 60px;
+        }
+
+        .halaman-beranda .terbaru-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .halaman-beranda .terbaru-header h2 {
+            margin: 0 0 8px;
+            font-size: 27px;
+            color: #263c50;
+        }
+
+        .halaman-beranda .terbaru-header p {
+            margin: 0;
+            color: #687b8d;
+        }
+
+        .halaman-beranda .lihat-semua {
+            flex-shrink: 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #328bc4;
+            text-decoration: none;
+        }
+
+        .halaman-beranda .lihat-semua:hover {
+            text-decoration: underline;
+        }
+
+        .halaman-beranda .terbaru-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .halaman-beranda .terbaru-kartu {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1px solid #e1edf5;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .halaman-beranda .terbaru-kartu:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(38, 60, 80, 0.09);
+        }
+
+        .halaman-beranda .terbaru-gambar {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #DDF2FF;
+        }
+
+        .halaman-beranda .terbaru-gambar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .halaman-beranda .terbaru-gambar .badge-diskon {
+            padding: 4px 10px;
+            font-size: 13px;
+            border-radius: 0 0 0 10px;
+        }
+
+        .halaman-beranda .terbaru-info {
+            padding: 14px;
+        }
+
+        .halaman-beranda .terbaru-kategori {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #328bc4;
+        }
+
+        .halaman-beranda .terbaru-judul {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin: 0 0 8px;
+            font-size: 15px;
+            line-height: 1.35;
+            color: #263c50;
+        }
+
+        .halaman-beranda .terbaru-harga {
+            margin: 0 0 4px;
+            font-size: 19px;
+        }
+
+        .halaman-beranda .terbaru-harga .harga-coret {
+            font-size: 12px;
+        }
+
+        .halaman-beranda .terbaru-harga .ikon-voucher {
+            width: 20px;
+            height: 14px;
+        }
+
+        .halaman-beranda .terbaru-penjual {
+            margin: 6px 0 0;
+            overflow: hidden;
+            font-size: 12px;
+            color: #8293a1;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .halaman-beranda .terbaru-kosong {
+            grid-column: 1 / -1;
+            padding: 40px 20px;
+            line-height: 1.7;
+            text-align: center;
+            color: #71879a;
+            background: #ffffff;
+            border: 1px dashed #b9dff5;
+            border-radius: 14px;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .halaman-beranda .terbaru-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 700px) {
+            .halaman-beranda .terbaru-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .halaman-beranda .terbaru-header h2 {
+                font-size: 22px;
+            }
+
+            .halaman-beranda .riwayat-kotak {
+                margin: 0 12px 28px;
+                padding: 20px 16px 16px;
+            }
+
+            .halaman-beranda .riwayat-header h2 {
+                font-size: 22px;
+            }
+
+            .halaman-beranda .riwayat-kartu {
+                flex-basis: 140px;
+            }
+
+            .halaman-beranda .riwayat-label {
+                font-size: 15px;
+            }
+
+            .halaman-beranda .riwayat-kategori {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body class="halaman-beranda">
+
+    <div class="navbar">
+        <h2>Campus<span>Market.</span></h2>
+
+        <div class="menu">
+            <a href="index.xhtml">Beranda</a>
+            <a href="../Produk/index.xhtml">Produk</a>
+            <a href="../Jual/index.xhtml">Jual Barang</a>
+            <a href="../Barang_Saya/index.xhtml">Barang Saya</a>
+            <a href="../Permintaan/index.xhtml">Permintaan</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-text">
+            <p class="tagline">CAMPUSMARKET MARKETPLACE</p>
+
+            <h1>Halo, <span id="nama-hero">Mahasiswa</span>!</h1>
+
+            <p class="deskripsi">
+                Cari barang yang kamu butuhkan dengan harga yang sesuai kantong.
+                Jual barang yang sudah tidak terpakai dan temukan barang menarik
+                dari mahasiswa lainnya.
+            </p>
+
+            <a href="../Produk/index.xhtml" class="tombol">Lihat Produk</a>
+        </div>
+    </div>
+
+    <div class="riwayat-kotak" id="bagian-riwayat" style="display:none;">
+        <div class="riwayat-header">
+            <h2>Lanjut cek ini, yuk</h2>
+            <a href="#" class="riwayat-hapus" id="hapus-riwayat">Hapus riwayat</a>
+        </div>
+
+        <div class="riwayat-baris" id="daftar-riwayat"></div>
+    </div>
+
+    <div class="kategori">
+        <h2>Kategori Pilihan</h2>
+        <p>Temukan barang berdasarkan kategori yang kamu cari.</p>
+
+        <div class="kategori-list">
+
+            <a href="../Produk/index.xhtml?kategori=Elektronik" class="kategori-item">
+                <span class="kategori-ikon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+                </span>
+                <span class="kategori-nama">Elektronik</span>
+                <span class="kategori-ket">Laptop, HP, dan gadget</span>
+            </a>
+
+            <a href="../Produk/index.xhtml?kategori=Fashion" class="kategori-item">
+                <span class="kategori-ikon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>
+                </span>
+                <span class="kategori-nama">Fashion</span>
+                <span class="kategori-ket">Pakaian, jaket, dan sepatu</span>
+            </a>
+
+            <a href="../Produk/index.xhtml?kategori=Buku" class="kategori-item">
+                <span class="kategori-ikon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>
+                </span>
+                <span class="kategori-nama">Buku</span>
+                <span class="kategori-ket">Buku kuliah dan catatan</span>
+            </a>
+
+            <a href="../Produk/index.xhtml?kategori=Aksesoris" class="kategori-item">
+                <span class="kategori-ikon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M9 7l.7-4h4.6l.7 4"/><path d="M9 17l.7 4h4.6l.7-4"/></svg>
+                </span>
+                <span class="kategori-nama">Aksesoris</span>
+                <span class="kategori-ket">Jam, tas, dan kacamata</span>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="terbaru">
+        <div class="terbaru-header">
+            <div>
+                <h2>Barang Terbaru</h2>
+                <p>Barang yang baru saja diunggah mahasiswa lain.</p>
+            </div>
+
+            <a href="../Produk/index.xhtml" class="lihat-semua">Lihat semua &#8594;</a>
+        </div>
+
+        <div class="terbaru-grid" id="daftar-terbaru">
+            <p class="terbaru-kosong">Memuat barang...</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>CampusMarket.</h3>
+        <p>Marketplace barang bekas khusus mahasiswa.</p>
+        <p>&#169; 2026 CampusMarket</p>
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="../js/home.js"></script>
+    <script type="text/javascript">
+/*<![CDATA[*/
+const daftarTerbaru = document.getElementById("daftar-terbaru");
+const bagianRiwayat = document.getElementById("bagian-riwayat");
+const daftarRiwayat = document.getElementById("daftar-riwayat");
+const tombolHapusRiwayat = document.getElementById("hapus-riwayat");
+
+const LABEL_RIWAYAT = ["Balik lihat", "Terakhir cek", "Incaranmu", "Siap dibeli"];
+
+let kunciRiwayat = "";
+
+function pesanKosong(teks) {
+    daftarTerbaru.textContent = "";
+
+    const kosong = document.createElement("p");
+    kosong.className = "terbaru-kosong";
+    kosong.textContent = teks;
+    daftarTerbaru.appendChild(kosong);
+}
+
+function buatKartu(barang) {
+    const kartu = document.createElement("a");
+    kartu.className = "terbaru-kartu";
+    kartu.href = "../Detail_Barang/index.xhtml?id=" + encodeURIComponent(barang.id_produk);
+
+    const gambar = document.createElement("div");
+    gambar.className = "terbaru-gambar";
+
+    if (barang.foto) {
+        const img = document.createElement("img");
+        img.src = "../uploads/" + encodeURIComponent(barang.foto);
+        img.alt = barang.nama_barang;
+        gambar.appendChild(img);
+    }
+
+    gambar.insertAdjacentHTML("beforeend", badgeDiskon(barang.diskon));
+
+    const info = document.createElement("div");
+    info.className = "terbaru-info";
+
+    const kategori = document.createElement("p");
+    kategori.className = "terbaru-kategori";
+    kategori.textContent = barang.kategori;
+
+    const judul = document.createElement("p");
+    judul.className = "terbaru-judul";
+    judul.textContent = barang.nama_barang;
+
+    const harga = document.createElement("div");
+    harga.className = "terbaru-harga";
+    harga.innerHTML = blokHarga(barang);
+
+    const stok = document.createElement("div");
+    stok.innerHTML = infoStok(barang.stok);
+
+    const penjual = document.createElement("p");
+    penjual.className = "terbaru-penjual";
+    penjual.textContent = "Penjual: " + barang.nama;
+
+    info.appendChild(kategori);
+    info.appendChild(judul);
+    info.appendChild(harga);
+    info.appendChild(stok);
+    info.appendChild(penjual);
+
+    kartu.appendChild(gambar);
+    kartu.appendChild(info);
+
+    return kartu;
+}
+
+function buatKartuRiwayat(barang, nomor) {
+    const habis = barang.status !== "Tersedia" || Number(barang.stok) <= 0;
+
+    const kartu = document.createElement("a");
+    kartu.className = habis ? "riwayat-kartu riwayat-habis" : "riwayat-kartu";
+    kartu.href = "../Detail_Barang/index.xhtml?id=" + encodeURIComponent(barang.id_produk);
+    kartu.title = barang.nama_barang;
+
+    const gambar = document.createElement("div");
+    gambar.className = "riwayat-gambar";
+
+    if (barang.foto) {
+        const img = document.createElement("img");
+        img.src = "../uploads/" + encodeURIComponent(barang.foto);
+        img.alt = barang.nama_barang;
+        gambar.appendChild(img);
+    }
+
+    const label = document.createElement("p");
+    label.className = "riwayat-label";
+    label.textContent = habis ? "Sudah habis" : LABEL_RIWAYAT[nomor % LABEL_RIWAYAT.length];
+
+    const kategori = document.createElement("p");
+    kategori.className = "riwayat-kategori";
+    kategori.textContent = barang.kategori;
+
+    kartu.appendChild(gambar);
+    kartu.appendChild(label);
+    kartu.appendChild(kategori);
+
+    return kartu;
+}
+
+function bacaRiwayat() {
+    try {
+        const tersimpan = JSON.parse(localStorage.getItem(kunciRiwayat) || "[]");
+        return Array.isArray(tersimpan) ? tersimpan.map(Number) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function tampilkanRiwayat(semuaBarang) {
+    const dilihat = bacaRiwayat()
+        .map(id => semuaBarang.find(barang => Number(barang.id_produk) === id))
+        .filter(barang => barang)
+        .slice(0, 12);
+
+    daftarRiwayat.textContent = "";
+
+    if (dilihat.length === 0) {
+        bagianRiwayat.style.display = "none";
+        return;
+    }
+
+    dilihat.forEach((barang, nomor) => {
+        daftarRiwayat.appendChild(buatKartuRiwayat(barang, nomor));
+    });
+
+    bagianRiwayat.style.display = "";
+}
+
+tombolHapusRiwayat.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    try {
+        localStorage.removeItem(kunciRiwayat);
+    } catch (e) {
+        console.log(e);
+    }
+
+    daftarRiwayat.textContent = "";
+    bagianRiwayat.style.display = "none";
+});
+
+ambilJSON("../Produk/produk.php?cari=&kategori=")
+    .then(data => {
+        if (!data) {
+            return;
+        }
+
+        if (data.status !== "success") {
+            pesanKosong("Gagal memuat barang terbaru.");
+            return;
+        }
+
+        kunciRiwayat = "riwayat_lihat_" + data.id_user;
+        tampilkanRiwayat(data.barang);
+
+        const pilihan = data.barang
+            .filter(barang => Number(barang.id_user) !== Number(data.id_user)
+                && barang.status === "Tersedia"
+                && Number(barang.stok) > 0)
+            .slice(0, 8);
+
+        if (pilihan.length === 0) {
+            pesanKosong("Belum ada barang dari mahasiswa lain. Jadilah yang pertama menjual barang!");
+            return;
+        }
+
+        daftarTerbaru.textContent = "";
+
+        pilihan.forEach(barang => {
+            daftarTerbaru.appendChild(buatKartu(barang));
+        });
+    })
+    .catch(error => {
+        pesanKosong("Gagal memuat barang terbaru.");
+        console.log(error);
+    });
+/*]]>*/
+    </script>
+
+</body>
+</html>

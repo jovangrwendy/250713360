@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar Barang - CampusMarket</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body class="halaman-produk">
+
+    <div class="navbar">
+        <h2>Campus<span>Market.</span></h2>
+
+        <div class="menu">
+            <a href="../Home/index.xhtml">Beranda</a>
+            <a href="index.xhtml">Produk</a>
+            <a href="../Jual/index.xhtml">Jual Barang</a>
+            <a href="../Barang_Saya/index.xhtml">Barang Saya</a>
+            <a href="../Chat/index.xhtml">Chat</a>
+            <a href="../Profil/index.xhtml">Profil</a>
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="produk">
+
+        <div class="produk-header">
+            <h2>Daftar Barang</h2>
+            <p>Cari barang yang kamu butuhkan dengan harga yang sesuai kantong.</p>
+        </div>
+
+        <form id="form-cari" class="search">
+
+            <input type="text" id="cari" name="cari"
+                placeholder="Cari nama barang..." />
+
+            <select id="kategori" name="kategori">
+                <option value="">Semua Kategori</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Buku">Buku</option>
+                <option value="Aksesoris">Aksesoris</option>
+            </select>
+
+            <button type="submit">Cari</button>
+
+        </form>
+
+        <div class="produk-list" id="daftar-produk">
+            <p>Memuat barang...</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h3>CampusMarket.</h3>
+        <p>Marketplace barang bekas khusus mahasiswa.</p>
+        <p>&#169; 2026 CampusMarket</p>
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="../js/produk.js?v=3"></script>
+
+</body>
+</html>
